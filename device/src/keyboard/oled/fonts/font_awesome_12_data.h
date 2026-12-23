@@ -23,4 +23,5 @@ GLYPH_DATA(18, 19, Circle1, 192, 12, 13, 0,-2)
 GLYPH_DATA(19, 20, Circle2, 192, 13, 13, 0,-2)
 GLYPH_DATA(20, 21, Video, 216, 14, 9, 0, 0)
 GLYPH_DATA(21, 22, CasetteTape, 216, 14, 11, 0, -1)
+GLYPH_DATA(22, 23, Swap, 208, 13, 13, 0, -2)
 

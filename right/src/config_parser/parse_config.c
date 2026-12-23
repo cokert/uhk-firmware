@@ -458,6 +458,7 @@ parser_error_t parseConfig(config_buffer_t *buffer)
         WormCfg->devMode = Cfg.DevMode;
         LedManager_FullUpdate();
         WIDGET_REFRESH(&TargetWidget); // the target may have been renamed
+        WIDGET_REFRESH(&StatusWidget); // the keep connections alive icon may have changed
 
         // Update counts
 

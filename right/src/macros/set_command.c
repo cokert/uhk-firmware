@@ -33,6 +33,7 @@
 #include "config_manager.h"
 #include "led_manager.h"
 #include "wormhole.h"
+#include "stubs.h"
 
 #ifdef __ZEPHYR__
 #include "state_sync.h"
@@ -48,6 +49,7 @@
 
 #if DEVICE_HAS_OLED
 #include "keyboard/oled/oled.h"
+#include "keyboard/oled/widgets/widgets.h"
 #endif
 
 typedef enum {
@@ -398,11 +400,13 @@ static macro_variable_t bluetooth(parser_context_t* ctx, set_command_action_t ac
         ASSIGN_INT(Cfg.Bt_MinAdvertisingDelay);
     } else if (ConsumeToken(ctx, "alwaysAdvertise")) {
         ASSIGN_BOOL(Cfg.Bt_AlwaysAdvertise);
+        WIDGET_REFRESH(&StatusWidget);
 #ifdef __ZEPHYR__
         BtManager_StartScanningAndAdvertisingAsync(false, "set_command - alwaysAdvertise changed");
 #endif
     } else if (ConsumeToken(ctx, "keepConnectionsAlive")) {
         ASSIGN_BOOL(Cfg.Bt_KeepConnectionsAlive);
+        WIDGET_REFRESH(&StatusWidget);
     } else if (ConsumeToken(ctx, "directedAdvertisingAllowed")) {
         ASSIGN_BOOL(Cfg.Bt_DirectedAdvertisingAllowed);
 #ifdef __ZEPHYR__

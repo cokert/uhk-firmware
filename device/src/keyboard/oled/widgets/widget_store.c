@@ -247,12 +247,18 @@ static string_segment_t getLeftStatusText() {
     // An empty current slot means we are advertising in order to pair a new host.
     bool pairing = Connections_Type(CurrentHostConnectionId) == ConnectionType_Empty;
 
-    snprintf(buffer, BUFFER_LENGTH-1, "%c%c %c%c%c %s %c%c%c %s",
+    // Same condition as in switchOver: the old host stays connected after a switch.
+    bool keepsConnections = Cfg.Bt_KeepConnectionsAlive || Cfg.Bt_AlwaysAdvertise;
+
+    snprintf(buffer, BUFFER_LENGTH-1, "%c%c %c%c%c %c%c%c %s %c%c%c %s",
             // connection icon; always present
             (char)FontControl_NextCharIcon12, (char)connectionIcon,
             // advertising icon; sometimes present
             BtAdvertise_IsAdvertising ? FontControl_NextCharWhite : FontControl_NextCharAndSpaceGone,
             (char)FontControl_NextCharIcon12, pairing ? FontIcon_BluetoothSignalPlus : FontIcon_BluetoothSignal,
+            // keep connections alive icon; sometimes present
+            keepsConnections ? FontControl_NextCharWhite : FontControl_NextCharAndSpaceGone,
+            (char)FontControl_NextCharIcon12, FontIcon_Swap,
             // UART debug mode indicator; always present
             uartDebugText.start,
             // recording icon; sometimes present
